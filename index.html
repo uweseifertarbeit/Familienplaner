@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="theme-color" content="#1d6f78">
+  <title>Familienplaner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Kopfzeile: Begrüßung, Farbschema, Vollbild -->
+  <header>
+    <h1 id="greet">Guten Tag</h1>
+    <div class="hd">
+      <div class="seg" role="group" aria-label="Farbschema">
+        <button data-thema="light" aria-pressed="false">☀️ Hell</button>
+        <button data-thema="dark" aria-pressed="false">🌙 Dunkel</button>
+        <button data-thema="sun" aria-pressed="true">🌅 Nach Sonne</button>
+      </div>
+      <div class="sub" id="sunInfo"></div>
+      <div class="seg" role="group" aria-label="Anzeige">
+        <button id="btnVollbild" aria-pressed="false">⛶ Vollbild</button>
+        <button id="btnWach" aria-pressed="false">💡 Display an</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Kacheln. Die Position steht in css/style.css (grid-template-areas) -->
+  <main class="grid">
+
+    <section class="card clock" aria-label="Uhr">
+      <div class="time" id="time">--:--</div>
+      <div class="date" id="date"></div>
+      <svg class="face" viewBox="-100 -100 200 200" aria-hidden="true">
+        <g id="ticks" stroke="var(--mut)" stroke-width="2"></g>
+        <line id="hh" stroke="var(--ink)" stroke-width="6" stroke-linecap="round" y2="-45"/>
+        <line id="mh" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" y2="-70"/>
+        <line id="sh" stroke="var(--c2)" stroke-width="2" stroke-linecap="round" y2="-78"/>
+        <circle r="5" fill="var(--c2)"/>
+      </svg>
+    </section>
+
+    <section class="card cal" aria-label="Monatskalender">
+      <h2>
+        <span id="monatName"></span>
+        <span class="nav">
+          <button id="monatZurueck" aria-label="Vorheriger Monat">‹</button>
+          <button id="monatVor" aria-label="Nächster Monat">›</button>
+        </span>
+      </h2>
+      <div class="mgrid" id="monatGitter"></div>
+    </section>
+
+    <section class="card events" aria-label="Termine">
+      <h2>Heute</h2>
+      <div class="chips" id="kalenderAuswahl"></div>
+      <div id="terminListe"></div>
+      <div class="note" id="googleStatus"></div>
+    </section>
+
+    <div class="stack">
+      <section class="card birth" aria-label="Geburtstage">
+        <h2 id="geburtstagTitel">Geburtstage</h2>
+        <div id="geburtstagListe"></div>
+      </section>
+      <section class="card muell" aria-label="Müllabfuhr">
+        <h2>Müllabfuhr</h2>
+        <div id="muellListe"></div>
+      </section>
+    </div>
+
+    <section class="card photo" id="fotos" aria-label="Fotos"></section>
+
+    <section class="card wx" aria-label="Wetter">
+      <h2>Wetter · <span id="ortName"></span></h2>
+      <div class="big"><span class="ic" id="wetterIcon"></span><span class="t" id="wetterTemp"></span></div>
+      <div class="sub" id="wetterStatus" style="font-size:12px;margin-bottom:8px"></div>
+      <div class="hours" id="wetterStunden"></div>
+      <details class="demo">
+        <summary>Demo-Regler</summary>
+        <label for="reglerTemp">Temperatur <b id="werteTemp"></b></label>
+        <input type="range" id="reglerTemp" min="-8" max="34" value="8">
+        <label for="reglerRegen">Regen <b id="werteRegen"></b></label>
+        <input type="range" id="reglerRegen" min="0" max="100" value="20">
+        <button class="chip" id="wetterLive">Zurück zu Live</button>
+      </details>
+    </section>
+
+    <section class="card tipsc" aria-label="Bekleidungstipps">
+      <h2>Das ziehen wir an</h2>
+      <div class="tips" id="kleidung"></div>
+    </section>
+
+    <section class="card mittag" aria-label="Mittagessen">
+      <h2 id="mittagTitel">Mittagessen</h2>
+      <div class="recipes" id="rezepteMittag"></div>
+    </section>
+
+    <section class="card abend" aria-label="Abendessen">
+      <h2 id="abendTitel">Abendessen</h2>
+      <div class="recipes" id="rezepteAbend"></div>
+    </section>
+
+    <section class="card motto" aria-label="Motto des Tages">
+      <h2 id="mottoTitel">Motto des Tages</h2>
+      <div id="mottoInhalt"></div>
+    </section>
+
+  </main>
+
+  <!-- Reihenfolge ist wichtig: erst Grundlagen und Daten, dann Kacheln, zuletzt app.js -->
+  <script src="js/util.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/theme.js"></script>
+  <script src="js/display.js"></script>
+  <script src="js/clock.js"></script>
+  <script src="js/google.js"></script>
+  <script src="js/quelle.js"></script>
+  <script src="js/birthdays.js"></script>
+  <script src="js/waste.js"></script>
+  <script src="js/calendar.js"></script>
+  <script src="js/events.js"></script>
+  <script src="js/photos.js"></script>
+  <script src="js/clothing.js"></script>
+  <script src="js/weather.js"></script>
+  <script src="js/aktionstage.js"></script>
+  <script src="js/dayplan.js"></script>
+  <script src="js/daily.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

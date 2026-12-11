@@ -1,0 +1,167 @@
+/* ============================================================
+   Familienplaner – Stile
+   1 Farben und Themen   2 Grundlayout   3 Kachel-Raster
+   4 Bausteine           5 Kacheln       6 Anpassung an kleine Bildschirme
+   ============================================================ */
+
+/* ---------- 1 Farben und Themen ---------- */
+:root{
+  --bg:#e7edf0; --card:#fff; --ink:#17262b; --mut:#64767c; --line:#e1e8eb; --soft:#eef4f5;
+  --acc:#1d6f78; --acc2:#f2b84b;
+  --c1:#1d6f78; --c2:#e2674a; --c3:#7a5ac8; --c4:#d99a12;   /* Kalenderfarben */
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+/* Dunkel: per Systemeinstellung (Fallback) oder per data-theme (wird von js/theme.js gesetzt) */
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0f1a1d;--card:#182429;--ink:#e8f0f2;--mut:#8ea3a9;--line:#263438;--soft:#1f2d32;--acc:#4fb3bd}
+}
+:root[data-theme="dark"]{--bg:#0f1a1d;--card:#182429;--ink:#e8f0f2;--mut:#8ea3a9;--line:#263438;--soft:#1f2d32;--acc:#4fb3bd}
+
+/* ---------- 2 Grundlayout ---------- */
+*{box-sizing:border-box;margin:0}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font-family:Figtree,system-ui,sans-serif;padding:14px;min-height:100vh}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:0 4px 8px}
+h1{font-size:26px;font-weight:800}
+h2{font-size:15px;font-weight:800;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.sub{color:var(--mut);font-size:14px}
+.note{font-size:12px;color:var(--mut);margin-top:auto;padding-top:8px}
+.hd{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:8px}
+#sunInfo{order:-1;font-size:12px;margin-right:4px}
+
+/* ---------- 3 Kachel-Raster: hier Kacheln verschieben ---------- */
+.grid{
+  display:grid;gap:12px;
+  grid-template-columns:1fr 1.25fr 1.15fr 1fr;
+  grid-template-rows:minmax(260px,auto) minmax(200px,auto) auto auto;
+  grid-template-areas:
+    "clock  cal    events photo"
+    "wx     motto  birth  photo"
+    "tipsc  mittag mittag mittag"
+    "tipsc  abend  abend  abend";
+}
+.clock{grid-area:clock} .cal{grid-area:cal}   .events{grid-area:events} .photo{grid-area:photo}
+.wx{grid-area:wx}       .stack{grid-area:birth} .tipsc{grid-area:tipsc}  .motto{grid-area:motto}
+.mittag{grid-area:mittag} .abend{grid-area:abend}
+
+.card{background:var(--card);border-radius:22px;padding:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+
+/* ---------- 4 Bausteine ---------- */
+.seg{display:flex;gap:4px;background:var(--card);padding:3px;border-radius:14px}
+.seg button{border:0;background:none;color:var(--ink);font:inherit;font-size:13px;padding:6px 12px;border-radius:11px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.nav{display:flex;gap:6px}
+.nav button,.chip{border:1px solid var(--line);background:var(--soft);color:var(--ink);border-radius:12px;font:inherit;font-size:13px;padding:6px 11px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--ink);color:var(--card)}
+.chip b{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+input[type=range]{width:100%;accent-color:var(--acc)}
+.who{font-size:12px;color:var(--mut);margin-bottom:4px}
+
+/* ---------- 5 Kacheln ---------- */
+/* Uhr */
+.clock{align-items:center;text-align:center}
+.time{font-size:44px;font-weight:800;letter-spacing:-1px;line-height:1}
+.date{color:var(--mut);font-size:14px;margin:4px 0 8px}
+svg.face{width:100%;max-width:190px;flex:1;min-height:0}
+
+/* Monatskalender */
+.mgrid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;text-align:center;font-size:15px;flex:1;align-content:start}
+.mgrid .h{color:var(--mut);font-size:12px;padding:4px 0}
+.d{position:relative;aspect-ratio:1.15;display:flex;align-items:center;justify-content:center;border-radius:12px}
+.d.we{color:var(--mut)}
+.d.out{opacity:.3}
+.d.today{background:var(--acc);color:#fff;font-weight:800}
+.d i{position:absolute;bottom:4px;width:5px;height:5px;border-radius:50%;background:var(--c2)}
+.bdm{position:absolute;top:1px;right:3px;font-size:10px;text-decoration:none}
+
+/* Termine und Geburtstage */
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.ev{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:14px}
+.ev .bar{width:4px;border-radius:2px;flex:none}
+.ev small{color:var(--mut);display:block}
+.ev time{font-weight:600;min-width:42px}
+.bd{display:flex;gap:10px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.bd b{min-width:34px}
+
+/* Müllabfuhr */
+.stack{display:flex;flex-direction:column;gap:12px;min-width:0}
+.stack .card{flex:1 0 auto}
+.mrow{display:flex;align-items:center;gap:8px;padding:7px 0;border-top:1px solid var(--line);font-size:14px}
+.tonne{width:14px;height:14px;border-radius:4px;flex:none}
+.mrow .when{margin-left:auto;color:var(--mut);font-size:12px;text-align:right}
+.mrow.bald .when{color:var(--ink);font-weight:800}
+.mhinweis{background:var(--acc2);color:#17262b;border-radius:12px;padding:8px 10px;font-weight:800;font-size:14px;margin-bottom:6px}
+.mm{position:absolute;top:4px;left:5px;width:7px;height:7px;border-radius:2px;text-decoration:none}
+
+/* Fotos */
+.photo{padding:0;position:relative;color:#fff}
+.slide{position:absolute;inset:0;opacity:0;transition:opacity 1.2s;display:flex;align-items:flex-end;padding:16px;font-weight:600;font-size:14px}
+.slide.on{opacity:1}
+.slide span{background:rgba(0,0,0,.35);padding:4px 10px;border-radius:12px}
+
+.fotobtn{position:absolute;top:10px;right:10px;z-index:2;opacity:.85}
+.fotopanel{position:absolute;inset:0;z-index:3;background:var(--card);color:var(--ink);padding:16px;display:flex;flex-direction:column;gap:8px;overflow:auto}
+.fotopanel[hidden]{display:none}
+.fotopanel a.chip{text-decoration:none;display:inline-block}
+
+/* Wetter */
+.big{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.big .t{font-size:46px;font-weight:800;line-height:1}
+.big .ic{font-size:40px}
+.hours{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.h3{background:var(--soft);border-radius:14px;padding:14px 4px;text-align:center;font-size:15px}
+.h3 .ic{font-size:34px;display:block;margin:6px 0}
+.h3 b{font-size:22px}
+.demo{margin-top:auto;padding-top:10px;font-size:12px;color:var(--mut);display:grid;gap:4px}
+.demo summary{cursor:pointer}
+.demo .chip{justify-self:start;margin-top:4px}
+
+/* Bekleidungstipps */
+.sens button{font-size:18px;padding:4px 14px}
+.tips{display:flex;flex-direction:column;gap:8px;font-size:14px}
+.feel{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.feel b{font-size:30px;font-weight:800;line-height:1}
+.feel span{color:var(--mut);font-size:13px}
+.flat{display:flex;flex-wrap:wrap;gap:8px;font-size:30px;justify-content:center;padding:4px 0}
+.tip{display:flex;gap:10px;align-items:center;background:var(--soft);border-radius:14px;padding:7px 10px}
+.tip > span{font-size:22px}
+.tip div b{display:block;font-size:14px}
+.tip div small{display:block;color:var(--mut);font-size:12px}
+.must{font-style:normal;font-size:9px;font-weight:800;background:var(--acc2);color:#17262b;border-radius:6px;padding:2px 6px;margin-left:auto;letter-spacing:.5px}
+
+/* Rezepte */
+.recipes{display:flex;flex-direction:column;gap:8px}
+.mittag .recipes,.abend .recipes{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;flex:1;align-content:start}
+.recipes>.sub{grid-column:1/-1}
+.r{background:var(--soft);border-radius:16px;padding:12px;font-size:13px;display:flex;gap:10px;align-items:flex-start}
+.r .em{font-size:28px}
+.r b{display:block;font-size:15px;margin:2px 0}
+.r p{color:var(--mut)}
+
+/* Aktionstag (Zusatzkalender zum Motto) */
+.aktion{display:flex;align-items:center;gap:10px;background:var(--soft);border-radius:14px;padding:8px 12px;margin-top:10px}
+.aktion .am{font-size:30px}
+.aktion small{display:block;color:var(--mut);font-size:12px}
+.aktion b{font-size:15px}
+
+/* Motto */
+.quote{font-size:24px;font-weight:800;line-height:1.25;margin:auto 0;letter-spacing:-.3px}
+
+/* ---------- 6 Kleine Bildschirme ---------- */
+@media (max-width:1000px){
+  .grid{
+    grid-template-columns:1fr 1fr;grid-template-rows:none;
+    grid-template-areas:"clock photo" "cal cal" "events events" "birth birth" "wx tipsc" "mittag abend" "motto motto";
+  }
+  .photo{min-height:240px}
+  .mittag .recipes,.abend .recipes{grid-template-columns:1fr}
+}
+@media (max-width:600px){
+  .grid{
+    grid-template-columns:1fr;
+    grid-template-areas:"clock" "photo" "cal" "events" "birth" "wx" "tipsc" "mittag" "abend" "motto";
+  }
+}
