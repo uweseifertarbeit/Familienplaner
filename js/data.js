@@ -7,12 +7,12 @@ const CONFIG = {
   wechselStunde: 20,                 // ab dieser Uhrzeit gilt Motto und Essen für den nächsten Tag
 };
 
-const PERSONEN = [
+/*const PERSONEN = [
   { name: 'Lena',  alter: 8, kind: true },
   { name: 'Jonas', alter: 5, kind: true },
   { name: 'Mama',  kind: false },
   { name: 'Papa',  kind: false },
-];
+];*/
 
 const KALENDER = [
   { id: 'fam',  name: 'Familie',       farbe: 'var(--c1)', an: true },
