@@ -2,7 +2,7 @@
    Später ersetzt durch: Google Kalender/Fotos, Wetter-API, Claude API. */
 
 const CONFIG = {
-  stadt: 'Köln', breite: 50.94, laenge: 6.96,
+  stadt: 'Annaberg-Buchholz', breite: 50.58, laenge: 13.00,
   googleClientId: '',                // OAuth-Client-ID für Google Kalender (siehe README). Leer = Beispieldaten
   wechselStunde: 20,                 // ab dieser Uhrzeit gilt Motto und Essen für den nächsten Tag
 };
